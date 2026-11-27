@@ -3,96 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Tienda — Gestión de Productos</title>
+    <title>Mi Tienda — Inicio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Cinta superior estética -->
+    <div class="top-ribbon">
+        <span>✨ Mi Tienda Pink Edition · Gestión Full-Stack conectada a Node.js, Express & MySQL ✨</span>
+    </div>
+
     <header class="navbar">
         <div class="contenedor nav-contenido">
-            <a href="#inicio" class="logo">Mi<strong>Tienda</strong></a>
+            <a href="index.html" class="logo">
+                <span class="logo-badge">♡</span>
+                Mi<strong>Tienda</strong>
+            </a>
             <nav class="nav-links">
-                <a href="#inicio">Inicio</a>
-                <a href="#productos">Productos</a>
-                <a href="#contacto">Contacto</a>
+                <a href="index.html" class="activo">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="resenas.html">Reseñas</a>
+                <a href="contacto.html">Contacto</a>
                 <a href="#mensajes">Mensajes</a>
             </nav>
         </div>
     </header>
-    <main class="contenedor" id="inicio">
-        <div class="encabezado-principal">
-            <h1>Sistema de Gestión de Productos</h1>
-            <p>Panel de control conectado a MySQL y Express</p>
-        </div>
-        <div class="panel-tienda">
-            <section class="tarjeta" id="registro">
-                <h2 id="tituloFormulario">Registrar Producto</h2>
-                <form id="formularioProducto">
-                    <input type="hidden" id="productoId" value="">
-                    <div class="campo">
-                        <label for="nombre">Nombre del producto:</label>
-                        <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required>
-                    </div>
-                    <div class="campo">
-                        <label for="precio">Precio ($):</label>
-                        <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required>
-                    </div>
-                    <div class="campo">
-                        <label for="stock">Stock (cantidad):</label>
-                        <input type="number" id="stock" placeholder="Ej: 10" required>
-                    </div>
-                    <div class="acciones-form">
-                        <button type="submit" id="btnGuardar" class="btn btn-guardar">
-                            Guardar Producto
-                        </button>
-                        <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">
-                            Cancelar
-                        </button>
-                    </div>
-                </form>
-            </section>
-            <section class="tarjeta" id="productos">
-                <h2>Lista de Productos</h2>
-                <div id="listaProductos" class="lista-productos"></div>
-            </section>
-        </div>
-        <section class="tarjeta" id="contacto">
-            <h2>Contáctanos</h2>
-            <p>Envíanos tus preguntas o comentarios.</p>
-            <form id="formularioContacto">
-                <div class="campo">
-                    <label for="nombreContacto">Nombre:</label>
-                    <input type="text" id="nombreContacto" name="nombre" placeholder="Escribe tu nombre" required>
+
+    <main class="contenedor">
+        <!-- HERO PRINCIPAL PINK GIRL -->
+        <section class="hero-wow">
+            <div class="hero-brillo brillo-1"></div>
+            <div class="hero-brillo brillo-2"></div>
+
+            <div class="hero-texto">
+                <span class="etiqueta-inicio">
+                    <span class="estado-dot"></span>
+                    Panel Administrativo · Express + MySQL Cloud
+                </span>
+                <h1>Tu tienda tech y creativa con <strong> asesoramiento </strong> y control total</h1>
+                <p>Gestiona tu catálogo de productos con carga de fotografías, controla el stock en tiempo real, explora reseñas verificadas y administra los mensajes de tus clientes desde una interfaz rosita inolvidable.</p>
+
+                <div class="botones-hero">
+                    <a href="productos.html" class="btn btn-guardar">Explorar Productos ✨</a>
+                    <a href="resenas.html" class="btn btn-rosa-medio">Ver Reseñas ♡</a>
+                    <a href="contacto.html" class="btn btn-cancelar">Contáctanos</a>
                 </div>
-                <div class="campo">
-                    <label for="emailContacto">Correo electrónico:</label>
-                    <input type="email" id="emailContacto" name="email" placeholder="ejemplo@correo.com" required>
+
+                <div class="hero-mini-badges">
+                    <span>⚡ CRUD en vivo</span>
+                    <span>🖼️ Galería de productos</span>
+                    <span>💬 Bandeja integrada</span>
                 </div>
-                <div class="campo">
-                    <label for="asuntoContacto">Asunto:</label>
-                    <input type="text" id="asuntoContacto" name="asunto" placeholder="Motivo del mensaje" required>
+            </div>
+
+            <div class="hero-panel-visual">
+                <div class="mini-ventana">
+                    <div class="mini-ventana-top">
+                        <span class="circulo c1"></span>
+                        <span class="circulo c2"></span>
+                        <span class="circulo c3"></span>
+                        <span class="mini-ruta">mitienda.pink / dashboard</span>
+                    </div>
+                    <div class="mini-ventana-cuerpo">
+                        <div class="mini-estado-card">
+                            <div>
+                                <small>Estado del Servidor & BD</small>
+                                <strong>Express + MySQL Online</strong>
+                            </div>
+                            <span class="pill-ok">● Conectado</span>
+                        </div>
+
+                        <div class="mini-resumen-dos">
+                            <div class="mini-caja-color caja-lila">
+                                <small>Catálogo</small>
+                                <strong>Inventario</strong>
+                                <span>Con fotos y stock</span>
+                            </div>
+                            <div class="mini-caja-color caja-durazno">
+                                <small>Comunidad</small>
+                                <strong>Reseñas</strong>
+                                <span>Opiniones reales</span>
+                            </div>
+                        </div>
+
+                        <div class="mini-lista-modulos">
+                            <a href="productos.html" class="mini-item">
+                                <span>01 · Registrar & editar productos</span>
+                                <strong>→</strong>
+                            </a>
+                            <a href="resenas.html" class="mini-item">
+                                <span>02 · Calificaciones de clientes</span>
+                                <strong>→</strong>
+                            </a>
+                            <a href="#mensajes" class="mini-item">
+                                <span>03 · Revisar mensajes recibidos</span>
+                                <strong>→</strong>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="campo">
-                    <label for="comentariosContacto">Mensaje:</label>
-                    <textarea id="comentariosContacto" name="comentarios" placeholder="Escribe tu mensaje" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-guardar">
-                    Enviar mensaje
-                </button>
-            </form>
+            </div>
         </section>
-        <section class="tarjeta" id="mensajes">
-            <h2>Mensajes recibidos</h2>
-            <div id="listaMensajes"></div>
+
+        <!-- FRANJA DE PILARES CON DEGRADADOS PASTEL -->
+        <section class="franja-stats">
+            <div class="stat-item stat-1">
+                <span class="stat-tag">Base de Datos</span>
+                <strong>CRUD Completo MySQL</strong>
+                <p>Inserta, actualiza, consulta y elimina registros al instante.</p>
+            </div>
+            <div class="stat-item stat-2">
+                <span class="stat-tag">Multimedia</span>
+                <strong>Fotos & Vista Previa</strong>
+                <p>Sube imágenes desde tu galería para cada artículo.</p>
+            </div>
+            <div class="stat-item stat-3">
+                <span class="stat-tag">Interacción</span>
+                <strong>Reseñas & Mensajería</strong>
+                <p>Comentarios y soporte guardados en el servidor.</p>
+            </div>
+            <div class="stat-item stat-4">
+                <span class="stat-tag">Arquitectura</span>
+                <strong>Frontend + API REST</strong>
+                <p>Conexión limpia mediante Fetch API y Express.</p>
+            </div>
+        </section>
+
+        <!-- VITRINA VISUAL DE CATEGORÍAS DESTACADAS -->
+        <section class="vitrina-pink">
+            <div class="vitrina-header">
+                <div>
+                    <span class="pildora-seccion">Vitrina Destacada</span>
+                    <h2>Lo más top de nuestro catálogo</h2>
+                </div>
+                <a href="productos.html" class="btn-ir">Administrar todo el inventario →</a>
+            </div>
+
+            <div class="vitrina-grid">
+                <div class="vitrina-card v-pink">
+                    <span class="vitrina-chip">Setup & Periféricos</span>
+                    <h3>Teclados RGB & Mouse Gamer</h3>
+                    <p>Periféricos inalámbricos y mecánicos listos para tu escritorio ideal.</p>
+                    <a href="productos.html">Ver en inventario →</a>
+                </div>
+
+                <div class="vitrina-card v-berry">
+                    <span class="vitrina-chip">Potencia & Hardware</span>
+                    <h3>Tarjetas de Video, CPU & RAM</h3>
+                    <p>Componentes de alto rendimiento con control de precios y stock.</p>
+                    <a href="productos.html">Ver en inventario →</a>
+                </div>
+
+                <div class="vitrina-card v-peach">
+                    <span class="vitrina-chip">Monitores & Gabinetes</span>
+                    <h3>Pantallas FHD & Enfriamiento</h3>
+                    <p>Todo lo que necesitas para armar y personalizar tu PC.</p>
+                    <a href="productos.html">Ver en inventario →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULOS PRINCIPALES DEL SISTEMA -->
+        <div class="titulo-seccion-inicio">
+            <span>Navegación Rápida</span>
+            <h2>Módulos de Mi Tienda</h2>
+        </div>
+
+        <section class="grid-accesos">
+            <article class="card-acceso">
+                <div class="card-top">
+                    <span class="numero-modulo">01</span>
+                    <span class="chip-modulo">Inventario MySQL</span>
+                </div>
+                <h3>Gestión de Productos</h3>
+                <p>Agrega nuevos productos, carga su imagen desde galería, edita precios o actualiza cantidades disponibles.</p>
+                <a href="productos.html" class="btn-ir">Abrir Productos →</a>
+            </article>
+
+            <article class="card-acceso">
+                <div class="card-top">
+                    <span class="numero-modulo">02</span>
+                    <span class="chip-modulo">Opiniones</span>
+                </div>
+                <h3>Reseñas de Clientes</h3>
+                <p>Explora la experiencia de compra de otros usuarios o comparte una nueva reseña sobre los productos.</p>
+                <a href="resenas.html" class="btn-ir">Abrir Reseñas →</a>
+            </article>
+
+            <article class="card-acceso">
+                <div class="card-top">
+                    <span class="numero-modulo">03</span>
+                    <span class="chip-modulo">Soporte</span>
+                </div>
+                <h3>Atención y Contacto</h3>
+                <p>Envía preguntas, sugerencias o solicitudes desde el formulario de contacto conectado al backend.</p>
+                <a href="contacto.html" class="btn-ir">Abrir Contacto →</a>
+            </article>
+        </section>
+
+        <!-- CÓMO FUNCIONA EL FLUJO FULL-STACK (PARA LUCIRTE CON EL PROFE) -->
+        <section class="flujo-arquitectura">
+            <div class="flujo-info">
+                <span class="pildora-seccion">Flujo del Sistema</span>
+                <h2>Así viajan tus datos en Mi Tienda</h2>
+                <p>Cada acción en la interfaz se comunica de forma asíncrona con tu servidor Express y persiste en MySQL.</p>
+            </div>
+            <div class="flujo-pasos">
+                <div class="paso-card">
+                    <strong>1. Interfaz Pastel</strong>
+                    <span>HTML5 + CSS3 + JS</span>
+                </div>
+                <div class="paso-flecha">→</div>
+                <div class="paso-card">
+                    <strong>2. API REST</strong>
+                    <span>Node.js & Express</span>
+                </div>
+                <div class="paso-flecha">→</div>
+                <div class="paso-card">
+                    <strong>3. Base de Datos</strong>
+                    <span>Persistencia en MySQL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANDEJA DE MENSAJES -->
+        <section class="tarjeta seccion-mensajes" id="mensajes">
+            <div class="encabezado-tarjeta-flex">
+                <div>
+                    <h2>Mensajes recibidos</h2>
+                    <p class="subtitulo-mensajes">Consultas enviadas desde el formulario de contacto en tiempo real</p>
+                </div>
+                <a href="contacto.html" class="btn-ir">+ Escribir mensaje</a>
+            </div>
+            <div id="listaMensajes" class="lista-mensajes-grid"></div>
         </section>
     </main>
+
     <footer class="footer">
         <div class="contenedor footer-contenido">
-            <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+            <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL ♡</p>
         </div>
     </footer>
+
     <script src="app.js"></script>
 </body>
 </html>
