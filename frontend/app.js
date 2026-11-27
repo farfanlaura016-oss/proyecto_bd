@@ -1,9 +1,9 @@
-const API_URL =
+const API_URL = 
   window.location.hostname === "localhost" ||
   window.location.hostname === "127.0.0.1" ||
   window.location.protocol === "file:"
-    ? "http://localhost:3000"
-    : "https://proyecto-bd-wm9m.onrender.com/";
+   ? "http://localhost:3000"
+   : "https://proyecto-bd-wm9m.onrender.com";
 
 // Elementos del DOM
 const listaProductos = document.getElementById("listaProductos");
