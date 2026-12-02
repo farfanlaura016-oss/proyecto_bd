@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const conexion = require("./db"); // Importamos la conexión creada en db.js
+const Resena = require("./mongo"); // Importamos el modelo de reseñas de MongoDB
 const { subirImagenCloudinary } = require("./cloudinary"); // Importamos la función de subida a Cloudinary
 
 const app = express();
@@ -127,10 +128,7 @@ app.delete("/productos/:id", (req, res) => {
   });
 });
 
-
-
 //n CONTACTOS
-
 
 // Crear mensaje
 app.post("/contacto", (req, res) => {
@@ -187,9 +185,108 @@ app.delete("/contacto/:id", (req, res) => {
   });
 });
 
+
+// 5. Rutas para reseñas (NoSQL con MongoDB)
+
+// Obtener todas las reseñas
+app.get("/resenas", async (req, res) => {
+  try {
+    const resenas = await Resena.find().sort({ fecha: -1});
+    res.json(resenas);
+  }catch (error) {
+    console.error("Error al consultar reseñas:", error);
+    res.status(500).json({ mensaje: "Error al consultar reseñas" });
+  }
+});
+
+// Crear una nueva reseña
+
+app.post("/resenas", async (req, res) => {
+  try {
+    const { producto, cliente, calificacion, comentario, etiquetas, detalles } = req.body;
+
+    if (!producto || !cliente || !calificacion || !comentario) {
+      return res
+         .status(400)
+         .json({mensaje: "Producto, cliente, calificación y comentario son campos obligatorios"});
+    }
+    const nuevaResena = new Resena({
+      producto,
+      cliente,
+      calificacion: Nyumber(calificacion),
+      comentario,
+      etiquetas: {
+        pros: detalles?.pros || "",
+        contras: detalles?.contras || "",
+      },
+    });
+    const resenaGuardada = await nuevaResena.save();
+    res.status(201).json({ 
+      mensaje: "Reseñas registrada correctamente",
+      id: resenaGuardada._id,
+      documento: resenaGuardada,
+    });
+  } catch (error) {
+    console.error("Error al crear reseña:", error);
+    res.status(500).json({ mensaje: "Error al guardar la reseña" });
+  }
+});
+
+// Actualizar una reseña existente o su _id
+
+app.put("/resenas/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    const { producto, cliente, calificacion, comentario, etiquetas, detalles } = req.body;
+
+    const resenaActualizada = await Resena.findByIdAndUpdate(
+      id, 
+      {
+        producto, 
+        cliente, 
+        calificacion: Number(calificacion),
+        comentario,
+        etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+        detalles: {
+          pros: detalles?.pros || "",
+          contras: detalles?.contras || "",
+        },
+      },
+      { new: true, runValidators: true }
+    );
+    if (!resenaActualizada) {
+      return res.status(404).json({mensaje: "Reseña no encontrada"});
+    }
+
+    res.json({  
+      mensaje: "Reseña actualizada correctamente",
+      documento: resenaActualizada,
+    });
+  }catch (error) {
+    console.error("Error al actualizar reseña:", error);
+    res.status(500).json({ mensaje: "Error al actualizar la reseña" });
+  }
+});
+
+//Eliminar una reseña por su _id
+
+app.delete("/resenas/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    const resenaEliminada = await Resena.findByIdAndDelete(id);
+
+    if (!resenaEliminada) {
+      return res.status(404).json({ mensaje: "Reseña no encontrada" });
+    }
+    res.json({ mensaje: "Reseña eliminada correctamente" });
+  }catch (error) {
+    console.error("Error al eliminar reseña:", error);
+    res.status(500).json({ mensaje: "Error al eliminar la reseña" });
+  }
+});
+
+// Iniciar el servidor
 const PORT = process.env.PORT || 3000;
-
-
 app.listen(PORT, () => {
-  console.log( `Servidor ejecutándose en http://localhost:$(PORT)`);
+  console.log( `Servidor ejecutándose en http://localhost:${PORT}`);
 });
